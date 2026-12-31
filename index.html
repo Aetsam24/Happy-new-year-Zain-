@@ -1,0 +1,232 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Zehan ✨</title>
+<style>
+*{ -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-sizing:border-box}
+body{margin:0;background:#12001f;color:#fff;text-align:center;font-family:Arial;overflow-x:hidden}
+.page{display:none;min-height:100vh;flex-direction:column;justify-content:center;align-items:center;padding:25px;position:relative;z-index:2;overflow:hidden}
+.on{display:flex}h1,h2{color:#ffd700}
+button{background:linear-gradient(45deg,#ff5fa2,#ff8c00);color:#fff;border:0;padding:16px 30px;font-size:18px;border-radius:30px;margin:8px;font-weight:bold;box-shadow:0 6px 0 #8a2a52;transition:.1s;touch-action:none;min-width:150px}
+button:active{transform:translateY(5px) scale(.96);box-shadow:0 1px 0 #8a2a52}
+input{padding:15px;font-size:20px;text-align:center;border-radius:30px;border:2px solid #ff8fc0;background:#0009;color:#fff;width:230px;user-select:text;-webkit-user-select:text}
+.scene{background:linear-gradient(#ff9ecb,#ffb3d9 35%,#7b2d8b 75%,#2a0a3a)}
+.sun{position:absolute;top:50px;right:32px;width:75px;height:75px;background:#fff3a0;border-radius:50%;box-shadow:0 0 60px #fff3a0}
+.mountain{position:absolute;bottom:130px;width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent}
+.m1{left:-60px;border-bottom:220px solid #5b2a6e}.m2{right:-70px;border-bottom:280px solid #3d1a52}.m3{left:32%;border-bottom:180px solid #7b3a8b}
+.ground{position:absolute;bottom:0;left:0;width:100%;height:140px;background:linear-gradient(#3a1450,#12001f)}
+.road{position:absolute;bottom:38px;left:0;width:100%;border-bottom:7px dashed #ffd700}
+.year{position:absolute;bottom:62px;font-size:27px;font-weight:bold;text-shadow:0 2px 10px #000;z-index:3}
+.carBox{position:absolute;bottom:42px;width:230px;height:105px;z-index:4}
+.cabin{position:absolute;left:48px;top:0;width:125px;height:52px;background:linear-gradient(#ffffff,#d9dee6);clip-path:polygon(18% 100%,34% 8%,78% 8%,100% 100%)}
+.window{position:absolute;left:72px;top:10px;width:82px;height:36px;background:linear-gradient(#9fd8ff,#2b4a6b);clip-path:polygon(12% 100%,28% 0,82% 0,100% 100%);display:flex;justify-content:center;align-items:flex-end;font-size:27px;letter-spacing:-7px;overflow:hidden}
+.bodyCar{position:absolute;left:0;top:42px;width:230px;height:48px;background:linear-gradient(#ffffff,#e8ecf2 55%,#b9c1cf);border-radius:38px 55px 18px 18px;box-shadow:0 12px 18px #0008}
+.bodyCar:before{content:"";position:absolute;right:8px;top:13px;width:34px;height:11px;background:#fff6b0;border-radius:10px;box-shadow:0 0 18px #fff6b0}
+.wheel{position:absolute;top:72px;width:42px;height:42px;background:radial-gradient(circle,#ddd 0 22%,#777 23% 38%,#111 39%);border-radius:50%;border:3px solid #222}
+.w1{left:28px}.w2{right:28px}
+.peopleOut{position:absolute;left:-8px;top:38px;font-size:44px;opacity:0;transition:1s;z-index:5}
+#carWrap{left:-40px;animation:drive 4.5s ease-in-out forwards}
+@keyframes drive{0%{left:-40px}75%{left:34%}100%{left:38%}}
+.out .window{color:transparent}.out .peopleOut{opacity:1;transform:translateX(-72px)}
+#sceneTxt,#lastTxt{position:relative;z-index:5;margin-top:-270px;font-size:23px;font-weight:bold;text-shadow:0 2px 12px #000;line-height:1.5}
+.invite{display:none;position:relative;z-index:6;background:linear-gradient(45deg,#fff,#ffd6ec);color:#7b1450;border:3px solid #ffd700;border-radius:22px;padding:26px 34px;font-size:23px;font-weight:bold;box-shadow:0 0 45px #ff8fc0;animation:bounce 1s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.glass{background:#ffffff16;border:2px solid #ff8fc0;border-radius:30px;padding:35px 25px;box-shadow:0 0 45px #ff5fa277}
+.boy{font-size:75px;animation:bounce 1s infinite alternate}
+#count{font-size:140px;color:#ffd700;font-weight:bold}
+canvas{position:fixed;top:0;left:0;z-index:1}
+.ans{color:#ffd700;font-size:23px;min-height:38px;font-weight:bold}
+.q{font-size:23px;line-height:1.5}
+.barBox{width:240px;height:14px;background:#333;border-radius:20px;overflow:hidden;margin:12px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff5fa2,#ffd700)}
+.stack{position:relative;width:300px;height:310px;margin:15px}
+.card,.gold{position:absolute;left:50%;top:50%;width:265px;min-height:180px;transform:translate(-50%,-50%);border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:27px;transition:.8s;padding:20px}
+.card{background:linear-gradient(45deg,#3a1450,#7b2d8b);border:2px solid #ff8fc0}
+#c1{z-index:4;transform:translate(-50%,-50%) rotate(-4deg)}
+#c2{z-index:3;transform:translate(-50%,-50%) rotate(3deg)}
+#c3{z-index:2;transform:translate(-50%,-50%) rotate(-2deg)}
+.gone{transform:translate(185%,-50%) rotate(25deg)!important;opacity:0}
+.gold{background:linear-gradient(45deg,#ffd700,#fff3a0,#ff8c00);color:#000;font-size:20px;line-height:1.6;z-index:1;transform:translate(-50%,-50%) scale(.75);opacity:.6}
+.goldShow{transform:translate(-50%,-50%) scale(1.05)!important;opacity:1;box-shadow:0 0 50px #ffd700}
+#lastCar{left:18%;transition:left 4s ease-in-out}
+#lastCar .window{color:transparent}
+#lastCar .peopleOut{opacity:1;transform:translateX(-72px)}
+#lastCar.inCar .window{color:#fff}
+#lastCar.inCar .peopleOut{opacity:0;transform:translateX(0)}
+.goFar{left:108%!important}
+#finalName{display:none;position:relative;z-index:6}
+.msgBox{font-size:17px;line-height:1.8;background:#ffffff12;border:2px solid #ff8fc0;border-radius:24px;padding:24px;max-width:400px;max-height:72vh;overflow-y:auto}
+.float{position:fixed;top:-40px;z-index:3;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.shine{background:linear-gradient(90deg,#ffd700,#fff,#ff8fc0,#ffd700);background-size:200%;-webkit-background-clip:text;color:transparent;animation:shine 2s linear infinite}
+@keyframes shine{to{background-position:200%}}
+</style></head><body><canvas id="c"></canvas>
+
+<div class="page on scene" id="intro">
+<div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div>
+<div class="ground"></div><div class="road"></div>
+<div class="year" style="left:18px">2026</div><div class="year" style="right:18px">2027</div>
+<div class="carBox" id="carWrap"><div class="peopleOut">👦👦</div><div class="cabin"></div><div class="window">👦👦</div><div class="bodyCar"></div><div class="wheel w1"></div><div class="wheel w2"></div></div>
+<p id="sceneTxt">A beautiful journey is starting... ✨</p>
+<div class="invite" id="invite" onclick="go('lock')">💌 Invitation For Zehan<br><span style="font-size:16px">Tap to Open</span></div></div>
+
+<div class="page scene" id="lock"><div class="glass">
+<div class="boy">👦</div><h1>Secret Invitation</h1>
+<p>Welcome to 2027 🎉<br>Zehan, enter the secret code to continue</p>
+<input id="code" placeholder="Enter code..."><br>
+<button onclick="unlock()">Unlock 🔓</button><p id="err"></p></div></div>
+
+<div class="page" id="countPage"><div id="count">3</div></div>
+
+<div class="page" id="wish"><div style="font-size:70px">🎆</div>
+<h1 style="font-size:52px" class="shine">Happy New Year</h1><h2 style="font-size:38px">Zehan ✨</h2>
+<p>May this year bring you happiness, success and endless smiles ✨</p>
+<button onclick="go('q1')">Continue ➡️</button></div>
+
+<div class="page" id="q1"><h2>☕ Question 1</h2><p class="q">What do you like more?</p>
+<button onclick="ans('a1','You do not even like this 😂','q2')">Chai</button>
+<button onclick="ans('a1','Wow, good choice 😍☕','q2')">Coffee</button><p class="ans" id="a1"></p></div>
+
+<div class="page" id="q2"><h2>🤝 Question 2</h2><p class="q">Am I your best friend?</p>
+<button onclick="ans('a2','I knew it 😎❤️ Forever','q3')">Yes</button>
+<button onclick="ans('a2','Liar 😂 Your heart said yes','q3')">No</button><p class="ans" id="a2"></p></div>
+
+<div class="page" id="q3"><h2>🫂 Question 3</h2><p class="q">Will you always stand by my side?</p>
+<button onclick="ans('a3','That is my brother 🤝❤️','q4')">Always</button>
+<button onclick="ans('a3','Do not lie 🌚 I know you will','q4')">Maybe</button><p class="ans" id="a3"></p></div>
+
+<div class="page" id="q4"><h2>🤫 Question 4</h2><p class="q">Will you keep all my secrets safe?</p>
+<button onclick="ans('a4','Trusted forever 🔐❤️','q5')">Yes, Promise</button>
+<button onclick="ans('a4','Haha 😂 Still I trust you','q5')">No</button><p class="ans" id="a4"></p></div>
+
+<div class="page" id="q5"><h2>💍 Question 5</h2><p class="q">Will you find your future wife this year?</p>
+<button onclick="ans('a5','Ohooo 🌚 Get ready then','q6')">Yes</button>
+<button onclick="ans('a5','Liar 😂 Everyone knows','q6')">No</button><p class="ans" id="a5"></p></div>
+
+<div class="page" id="q6"><h2>😎 Question 6</h2><p class="q">Who is the best person?</p>
+<button onclick="ans('a6','Correct answer 😎❤️','q7')">Me</button>
+<button onclick="ans('a6','Wrong 😂 Try again in your heart','q7')">Someone Else</button><p class="ans" id="a6"></p></div>
+
+<div class="page" id="q7"><h2>😤 Question 7</h2><p class="q">Who irritates you the most?</p>
+<button onclick="ans('a7','Proudly 😂 That is my job','q8')">Me</button>
+<button onclick="ans('a7','Do not lie 🌚','q8')">Nobody</button><p class="ans" id="a7"></p></div>
+
+<div class="page" id="q8"><h2>♾️ Question 8</h2><p class="q">Will our friendship last forever?</p>
+<button onclick="ans('a8','Forever and ever ♾️❤️','hold1')">Yes, Forever</button>
+<button onclick="ans('a8','Wrong button 😂 Forever it is','hold1')">No</button><p class="ans" id="a8"></p></div>
+
+<div class="page" id="hold1"><h2>👆 One Small Task</h2><p>Hold this button for <b>3 seconds</b></p>
+<button id="h1">Hold Me ❤️</button>
+<div class="barBox"><div class="bar" id="bar1"></div></div><p class="ans" id="t1"></p></div>
+
+<div class="page" id="cards"><h2>🃏 Leaving These Behind</h2><p id="cardTxt">Just watch... 👀</p>
+<div class="stack">
+<div class="gold" id="gold">👑 <b>GOLDEN CARD</b>
+<span>For Zehan ✨<br>Unlimited Success 🏆<br>Unlimited Happiness 😊<br>Friendship Forever 🤝</span></div>
+<div class="card" id="c3">🎭 Fake People</div>
+<div class="card" id="c2">😖 Stress</div>
+<div class="card" id="c1">😞 Bad Days</div></div>
+<button id="gBtn" style="display:none" onclick="go('hold2')">Continue ➡️</button></div>
+
+<div class="page" id="hold2"><div style="font-size:75px">💌</div><h2>Last Secret</h2>
+<p>Hold this button for <b>5 seconds</b><br>to open the secret message</p>
+<button id="h2">Hold Me 💌</button>
+<div class="barBox"><div class="bar" id="bar2"></div></div><p class="ans" id="t2"></p></div>
+
+<div class="page scene" id="msgPage"><h2>💌 Secret Message For Zehan</h2>
+<div class="msgBox">
+<b style="color:#ffd700;font-size:20px">Zehan, you are the best person in my life.</b><br><br>
+Not just a friend, you are my best friend,<br>
+my brother, my support system,<br>
+and one of the biggest blessings of my life.<br><br>
+I do not know how our friendship started,<br>
+but I know one thing for sure,<br>
+I never want it to end.<br>
+Some people come into our life for a reason,<br>
+and you came to stay forever.<br><br>
+Thank you for standing by me<br>
+when I was happy, and even more<br>
+when I was broken and silent.<br>
+Thank you for understanding me<br>
+without me saying a single word.<br>
+Thank you for every laugh, every joke,<br>
+every late night talk, every plan,<br>
+and every stupid moment we shared together.<br><br>
+You are the person I can trust blindly.<br>
+The person I can tell everything to.<br>
+The person who never judged me,<br>
+never left me, and never changed.<br><br>
+If I ever hurt you, forgive me.<br>
+If I ever irritated you, that is my right 😂<br>
+Because only best friends have that right.<br><br>
+I pray that 2027 gives you everything<br>
+your heart silently wishes for.<br>
+Success in every step, peace in your heart,<br>
+respect in every place, and happiness<br>
+that never leaves your face.<br><br>
+May you live long, may you shine bright,<br>
+and may our friendship grow stronger<br>
+with every passing year. 🤝♾️<br><br>
+<b style="color:#ffd700;font-size:20px">Happy New Year, Zehan ✨</b><br>
+You are not just a chapter of my life,<br>
+you are one of the best parts of my story.<br>
+Forever my best friend. Forever my brother. ❤️
+</div>
+<button onclick="go('last');startLast()">One Last Ride 🚗</button></div>
+
+<div class="page scene" id="last">
+<div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div>
+<div class="ground"></div><div class="road"></div>
+<div class="year" style="right:18px;font-size:34px">2027 ✨</div>
+<div class="carBox" id="lastCar"><div class="peopleOut">👦👦</div><div class="cabin"></div><div class="window">👦👦</div><div class="bodyCar"></div><div class="wheel w1"></div><div class="wheel w2"></div></div>
+<p id="lastTxt">Time to go... 🚗</p>
+<div id="finalName"><div style="font-size:75px">👦🤝👦</div>
+<h1>Best Friends Forever</h1><h2>From Aetsam, For Zehan</h2></div></div>
+
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+document.getElementById(id).classList.add('on');window.scrollTo(0,0);rain()}
+function rain(){let e=['✨','❤️','⭐','🤝','💫'];
+for(let i=0;i<18;i++){let s=document.createElement('div');s.className='float';
+s.innerHTML=e[Math.floor(Math.random()*e.length)];
+s.style.left=Math.random()*100+'vw';s.style.fontSize=(18+Math.random()*22)+'px';
+s.style.animationDuration=(2.5+Math.random()*2.5)+'s';
+document.body.appendChild(s);setTimeout(()=>s.remove(),5500)}}
+setInterval(rain,4000);
+setTimeout(()=>{carWrap.classList.add('out');
+sceneTxt.innerHTML='Welcome to 2027 🎉<br>Aetsam and Zehan got out together'},4600);
+setTimeout(()=>{invite.style.display='block'},5800);
+function startLast(){
+setTimeout(()=>{lastCar.classList.add('inCar');
+lastTxt.innerHTML='Both sat inside the car together 🚗'},900);
+setTimeout(()=>{lastCar.classList.add('goFar');
+lastTxt.innerHTML='And the friendship journey continues<br>in 2027... ✨'},2200);
+setTimeout(()=>{lastTxt.style.display='none';finalName.style.display='block';rain()},6500)}
+function unlock(){let v=document.getElementById('code').value.toLowerCase().replace(/[\s-]/g,'');
+if(v=='zehan'||v=='bestfriend'){go('countPage');let n=3,c=document.getElementById('count');c.innerHTML=3;
+let t=setInterval(()=>{n--;if(n>0)c.innerHTML=n;else{clearInterval(t);go('wish');fire()}},1000)}
+else err.innerHTML='Wrong code 😏 Think again'}
+function ans(id,txt,next){document.getElementById(id).innerHTML=txt;rain();setTimeout(()=>go(next),1500)}
+function startCards(){
+setTimeout(()=>c1.classList.add('gone'),900);
+setTimeout(()=>c2.classList.add('gone'),2000);
+setTimeout(()=>c3.classList.add('gone'),3100);
+setTimeout(()=>{gold.classList.add('goldShow');rain();
+cardTxt.innerHTML='And this is for you, Zehan 👑';gBtn.style.display='block'},4000)}
+function hold(btn,bar,txt,sec,done){let start,timer;
+btn.addEventListener('pointerdown',e=>{e.preventDefault();start=Date.now();
+timer=setInterval(()=>{let p=(Date.now()-start)/(sec*1000)*100;
+bar.style.width=Math.min(p,100)+'%';
+txt.innerHTML='Keep holding... '+Math.min(Math.floor(p/100*sec)+1,sec);
+if(p>=100){clearInterval(timer);done()}},50)});
+['pointerup','pointerleave','pointercancel'].forEach(e=>btn.addEventListener(e,()=>{
+clearInterval(timer);if(bar.style.width!='100%'){bar.style.width='0%';txt.innerHTML='You let go 😏 Hold again'}}))}
+hold(h1,bar1,t1,3,()=>{go('cards');startCards()});
+hold(h2,bar2,t2,5,()=>{go('msgPage')});
+function fire(){let cv=document.getElementById('c'),x=cv.getContext('2d');
+cv.width=innerWidth;cv.height=innerHeight;let p=[];
+setInterval(()=>{let cx=Math.random()*cv.width,cy=Math.random()*cv.height/2;
+for(let i=0;i<60;i++)p.push({x:cx,y:cy,vx:(Math.random()-.5)*9,vy:(Math.random()-.5)*9,l:55,col:'hsl('+Math.random()*360+',100%,65%)'})},600);
+(function d(){x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,0,cv.width,cv.height);
+p=p.filter(a=>a.l>0);p.forEach(a=>{a.x+=a.vx;a.y+=a.vy;a.vy+=.05;a.l--;
+x.fillStyle=a.col;x.beginPath();x.arc(a.x,a.y,3,0,7);x.fill()});requestAnimationFrame(d)})()}
+</script></body></html>
